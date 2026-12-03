@@ -1,6 +1,6 @@
 name: Unit Tests and Coverage
 
-# Trigger the workflow on pushes and pull requests.
+# Trigger automated testing.
 on:
   push:
     branches: [main]
@@ -17,21 +17,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Download the repository source code.
+      # Download repository source code.
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Configure the Node.js environment.
+      # Configure Node.js.
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: 'npm'
 
-      # Install dependencies from package-lock.json.
+      # Install dependencies.
       - name: Install dependencies
         run: npm ci
 
-      # Execute unit tests and generate coverage.
+      # Run unit tests and generate coverage.
       - name: Run tests with coverage
         run: npm run coverage
+
+      # Publish coverage reports to Coveralls.
+      - name: Upload coverage to Coveralls
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: coverage/lcov.info
+          format: lcov
