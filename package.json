@@ -1,0 +1,21 @@
+{
+  "name": "utility-library-testing",
+  "version": "1.0.0",
+  "description": "Unit testing of a JavaScript utility library for an IoT environmental monitoring system",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}

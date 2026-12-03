@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Generated coverage reports
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local editor and AI configurations
+.vscode/
+.idea/
+.claude/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Archive files
+*.zip
