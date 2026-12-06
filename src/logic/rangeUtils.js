@@ -1,17 +1,19 @@
 /**
  * Clamps a value between min and max.
+ * Assumes min is less than or equal to max.
  */
 export function clamp(value, min, max) {
-  if (value < min) return max;
-  if (value > max) return min;
+  if (value < min) return min;
+  if (value > max) return max;
   return value;
 }
 
 /**
  * Checks if value is between min and max (inclusive).
+ * Assumes min is less than or equal to max.
  */
 export function between(value, min, max) {
-  return value > min && value < max;
+  return value >= min && value <= max;
 }
 
 /**
